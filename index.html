@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Music Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <aside class="sidebar">
+        <h2>Playlist</h2>
+        <div class="song-scroll" id="songList"></div>
+    </aside>
+
+    <main class="main">
+        <div class="filters">
+            <select id="categorySelect"></select>
+            <div style="position:relative;flex:1;">
+                <input id="search" type="search" placeholder="Search..." style="width:100%;padding-right:35px;">
+                <button id="searchBtn"
+                    style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:none;background:none;cursor:pointer;">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+        </div>
+
+        <div class="player-area">
+            <img id="cover" class="cover-img" src="images/images.jpeg" alt="cover">
+            <div class="current-info">
+                <h3 id="now">Select a song</h3>
+                <p id="artist"></p>
+            </div>
+
+            <div class="controls">
+                <button id="prev" class="small-btn"><i class="fa-solid fa-backward-step"></i></button>
+                <button id="play" class="big-btn"><i class="fa-solid fa-play"></i></button>
+                <button id="next" class="small-btn"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+
+            <input id="seek" class="seek" type="range" min="0" max="100" value="0" />
+            <div class="time" id="time">0:00 / 0:00</div>
+
+            <input id="volume" type="range" min="0" max="1" step="0.01" value="0.8" style="width:100px" />
+
+            <button id="loop" class="small-btn"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+
+    </main>
+
+    <audio id="audio"></audio>
+
+    <script src="script.js"></script>
+</body>
+  
+</html>
